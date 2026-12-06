@@ -28,13 +28,13 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 ## Implementation decisions
 
-- Presentation tier: Keep API access in the shared frontend client. Route pages render returned data and expose loading, empty, and accessible error states; they do not contain persistence or business rules.
-- Logic tier: Implement the `/api/*` contract in Express routes/services. Validate request shape and referenced records before writes, return deliberate 4xx responses for invalid or unknown input, and keep calculations out of the presentation tier.
-- Data tier: Use Mongoose models for persisted users, teams, activities, and workouts, with required fields and references matching the API contract. Keep seed data in the backend seed script and MongoDB as the source of truth.
-- Activity tracking: Validate `userId` and `teamId` as existing records, persist their references with `type` and `minutes`, and store computed `points` and `occurredAt` on creation.
-- Team management: Require a name, preserve the submitted name and mascot, and persist members as user references. Return created and listed teams with their member data.
-- Leaderboard: Aggregate persisted activity points by team, order totals descending, and return `teamName`, `totalPoints`, and sequential 1-based ranks.
-- Workout suggestions: Find the requested user by email, use their goal and recent activities to choose relevant suggestions with an explanatory reason, and return a deliberate 4xx when no user matches.
+- Presentation tier decision: Keep API access in the shared frontend client. Route pages render returned data and expose loading, empty, and accessible error states; they do not contain persistence or business rules.
+- Logic tier decision: Implement the `/api/*` contract in Express routes/services. Validate request shape and referenced records before writes, return deliberate 4xx responses for invalid or unknown input, and keep calculations out of the presentation tier.
+- Data tier decision: Use Mongoose models for persisted users, teams, activities, and workouts, with required fields and references matching the API contract. Keep seed data in the backend seed script and MongoDB as the source of truth.
+- Activity tracking approach: Validate `userId` and `teamId` as existing records, persist their references with `type` and `minutes`, and store computed `points` and `occurredAt` on creation.
+- Team management approach: Require a name, preserve the submitted name and mascot, and persist members as user references. Return created and listed teams with their member data.
+- Leaderboard approach: Aggregate persisted activity points by team, order totals descending, and return `teamName`, `totalPoints`, and sequential 1-based ranks.
+- Workout suggestions approach: Find the requested user by email, use their goal and recent activities to choose relevant suggestions with an explanatory reason, and return a deliberate 4xx when no user matches.
 - Implementation order: Complete and test data models/seed data first, then API behavior and validation, then frontend rendering and interaction states. Keep each change within its tier and preserve the configured ports and unauthenticated exercise scope.
 
 ## Test plan
